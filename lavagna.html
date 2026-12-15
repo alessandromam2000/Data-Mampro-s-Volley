@@ -440,6 +440,8 @@ var LAV = (function () {
   $('big').addEventListener('click', function () { bigMode(true); });
   $('fab-menu').addEventListener('click', function () { bigMode(false); });
   $('fab-undo').addEventListener('click', function () { $('undo').click(); });
+  /* lo schermo resta acceso: il blocco si perde quando il tablet cambia app o si oscura, qui lo richiedo al ritorno */
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && connected) { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); } catch (e) {} } });
   $('exit').addEventListener('click', exit);
   $('go').addEventListener('click', start);
   $('code').addEventListener('keydown', function (e) { if (e.key === 'Enter') start(); });
